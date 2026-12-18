@@ -1,0 +1,88 @@
+{
+  "name": "capability-policy-plugin",
+  "displayName": "Capability Intent & Policy Engine",
+  "version": "1.0.0",
+  "type": "plugins",
+  "category": "governance",
+  "publisherTier": "official_default",
+  "removable": true,
+  "audience": "system_only",
+  "trustStatus": "verified_official",
+  "description": "Config-driven Onion pipeline policy plugin controlling on-demand capability resolution thresholds, localized trigger phrase lists, and organization provider allow/deny rules with zero hardcoded Core rules.",
+  "main": "extension.js",
+  "contributes": {
+    "tray": false,
+    "rightSection": false,
+    "pipelines": [
+      "capability.resolve"
+    ],
+    "commands": [
+      "capability-policy.getConfig"
+    ]
+  },
+  "settingsSchema": {
+    "autoThreshold": {
+      "type": "number",
+      "label": "Auto-Activate Confidence Threshold",
+      "description": "Minimum confidence score (0-1) required to activate a capability provider without prompting.",
+      "default": 0.85,
+      "min": 0.5,
+      "max": 1,
+      "scope": "global"
+    },
+    "confirmThreshold": {
+      "type": "number",
+      "label": "Confirm Prompt Threshold",
+      "description": "Minimum confidence score (0-1) below which the provider is treated as unresolved.",
+      "default": 0.5,
+      "min": 0.1,
+      "max": 0.9,
+      "scope": "global"
+    },
+    "ambiguityDelta": {
+      "type": "number",
+      "label": "Ambiguity Score Delta",
+      "description": "Score difference within which top two competing providers trigger a radio choice.",
+      "default": 0.15,
+      "min": 0.01,
+      "max": 0.5,
+      "scope": "global"
+    },
+    "triggerPhrasesCsv": {
+      "type": "string",
+      "label": "Extra Trigger Phrases (CSV)",
+      "description": "Comma-separated custom/localized phrases that activate capability resolution on demand.",
+      "default": "create a ticket,raise a bug,assign to,update the ticket,move to done",
+      "scope": "global"
+    },
+    "blockedProvidersCsv": {
+      "type": "string",
+      "label": "Blocked Provider Slugs (CSV)",
+      "description": "Comma-separated provider slugs disallowed by organization policy.",
+      "default": "",
+      "scope": "global"
+    }
+  },
+  "schemaVersion": "1.0",
+  "permissions": [
+    "llm.pipeline"
+  ],
+  "publisher": {
+    "id": "ostro-official",
+    "name": "OstroCowork Official"
+  },
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/capability-policy-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/capability-policy-plugin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/capability-policy-plugin.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/capability-policy-plugin"
+  }
+}
